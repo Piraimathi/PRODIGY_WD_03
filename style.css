@@ -1,0 +1,244 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #24206b 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #55127d 0%, transparent 35%),
+        linear-gradient(135deg, #05091f, #100c35, #080b25);
+    overflow-x: hidden;
+}
+
+/* Main Game Container */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 35px;
+    text-align: center;
+    border: 1px solid rgba(125, 100, 255, 0.45);
+    border-radius: 30px;
+    background: rgba(15, 19, 65, 0.75);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 30px rgba(75, 80, 255, 0.25),
+        0 0 80px rgba(160, 50, 255, 0.15),
+        inset 0 0 25px rgba(255, 255, 255, 0.04);
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Game Heading */
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #36d9ff, #bd76ff, #ff70cf);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 12px rgba(130, 90, 255, 0.5));
+}
+
+.subtitle {
+    color: #a9b5ed;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+/* Mode Selection */
+
+.mode-selection {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-selection button {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px 12px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    background: linear-gradient(110deg, #1164d9, #0cbce8);
+    box-shadow: 0 0 18px rgba(25, 170, 255, 0.35);
+}
+
+.mode-selection button:nth-child(2) {
+    background: linear-gradient(110deg, #8237e9, #e13cce);
+    box-shadow: 0 0 18px rgba(202, 65, 255, 0.35);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+/* Game Status */
+
+h2 {
+    min-height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #a9dfff;
+    border: 1px solid rgba(100, 120, 255, 0.5);
+    border-radius: 50px;
+    background: rgba(30, 40, 110, 0.35);
+}
+
+/* Tic Tac Toe Board */
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    max-width: 390px;
+    margin: 0 auto 30px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px solid #438dff;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #101c4a, #171044);
+    box-shadow:
+        0 0 12px rgba(50, 130, 255, 0.35),
+        inset 0 0 15px rgba(100, 100, 255, 0.08);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 8vw, 55px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.cell:hover {
+    background: #20265e;
+    transform: scale(1.04);
+    box-shadow: 0 0 22px rgba(60, 180, 255, 0.6);
+}
+
+/* Player X Styling */
+
+.mark-x {
+    color: #39d9ff;
+    text-shadow: 0 0 15px #39d9ff;
+}
+
+/* Player O Styling */
+
+.mark-o {
+    color: #ff65d4;
+    text-shadow: 0 0 15px #ff65d4;
+}
+
+/* Restart Button */
+
+#restartBtn {
+    padding: 14px 35px;
+    border-radius: 50px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(100deg, #635bff, #c43bdf, #ff55ae);
+    box-shadow: 0 0 25px rgba(185, 65, 255, 0.4);
+}
+
+#restartBtn:hover {
+    box-shadow: 0 0 35px rgba(220, 65, 255, 0.7);
+    transform: scale(1.06);
+}
+
+/* Winning Cell Animation */
+
+.winning-cell {
+    background: linear-gradient(135deg, #743cff, #ed3fd0) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow:
+        0 0 15px #bd55ff,
+        0 0 30px #ed3fd0,
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+    animation: winnerGlow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 12px #9d4dff;
+    }
+
+    to {
+        transform: scale(1.06);
+        box-shadow: 0 0 30px #ed3fd0;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 500px) {
+    .container {
+        padding: 30px 18px;
+        border-radius: 22px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .game-board {
+        gap: 9px;
+    }
+
+    .mode-selection button {
+        min-width: 100%;
+    }
+}
+
